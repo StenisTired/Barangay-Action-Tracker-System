@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Sign Up - District Report System</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Inter', sans-serif;
+    }
+
+    body {
+      background: #d6e685;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      font-size: 16px;
+      color: #103f66;
+    }
+
+    .container {
+      max-width: 400px;
+      width: 100%;
+      background-color: white;
+      padding: 2.5rem 3rem;
+      border-radius: 1rem;
+      box-shadow: 0 10px 15px rgba(0, 0, 0, 0.1);
+      text-align: center;
+    }
+
+    .container:hover {
+      transform: scale(1.01);
+    }
+
+    .icon img {
+      width: 100px;
+      margin-bottom: 1.5rem;
+    }
+
+    h2 {
+      color: #103f66;
+      font-size: 1.75rem;
+      font-weight: 700;
+      margin-bottom: 0.25rem;
+    }
+
+    .subtitle {
+      color: #103f66;
+      font-size: 1rem;
+      margin-bottom: 2rem;
+    }
+
+    form {
+      text-align: left;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 0.5rem;
+      color: #374151;
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="password"],
+    select {
+      width: 100%;
+      padding: 0.75rem 1rem;
+      margin-bottom: 0.75rem;
+      border: 1px solid #d1d5db;
+      background-color: #f9fafb;
+      border-radius: 0.5rem;
+      font-size: 1rem;
+      transition: border-color 0.2s ease;
+    }
+
+    input[type="text"]:focus,
+    input[type="email"]:focus,
+    input[type="password"]:focus,
+    select:focus {
+      outline: none;
+      border-color: #103f66;
+    }
+
+    .btn {
+      width: 100%;
+      padding: 0.75rem;
+      background-color: #2563eb;
+      color: #fff;
+      border: none;
+      border-radius: 0.5rem;
+      font-size: 1.125rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+
+    .btn:hover {
+      background-color: #1d4ed8;
+    }
+
+    .login-link {
+      margin-top: 1.5rem;
+      font-size: 0.95rem;
+      color: #4b5563;
+      text-align: center;
+    }
+
+    .login-link a {
+      font-weight: 700;
+      color: #2563eb;
+      text-decoration: none;
+    }
+
+    .login-link a:hover {
+      text-decoration: underline;
+    }
+
+    .password-container {
+      position: relative;
+      margin-bottom: 1.25rem;
+    }
+
+    .password-container input {
+      width: 100%;
+      padding: 0.75rem 1rem;
+      margin-bottom: 1.25rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="icon">
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTZ5bfytCQI1oge6pvAiA2x49Jp_DMGfTlgwg&s" alt="Barangay Logo" style="width: 90px; margin-bottom: 1rem;" />
+    </div>
+    <h2>District Report System</h2>
+    <p class="subtitle">Sign up to report and track community issues</p>
+
+    <form id="signupForm">
+      <label for="fullname">Full Name</label>
+      <input type="text" id="fullname" placeholder="Enter your full name" required autocomplete="name" />
+
+      <label for="email">Email</label>
+      <input type="email" id="email" placeholder="your.email@example.com" required autocomplete="email" />
+
+      <label for="role">Account Type</label>
+      <select id="role" required style="width: 100%; padding: 0.65rem; margin-bottom: 1rem; border: 1px solid #ddd; border-radius: 0.5rem; background-color: #f5f9f2;">
+        <option value="resident" selected>Resident</option>
+        <option value="district_staff">District Staff</option>
+        <option value="administrator">Administrator</option>
+      </select>
+
+      <label for="password">Password</label>
+      <input type="password" id="password" placeholder="Enter your password" required autocomplete="new-password" />
+
+      <label for="confirm_password">Confirm Password</label>
+      <input type="password" id="confirm_password" placeholder="Confirm your password" required autocomplete="new-password" />
+
+      <button type="submit" class="btn">Sign Up</button>
+    </form>
+
+    <p class="login-link">Already have an account? <a href="loginpage.html">Sign In</a></p>
+  </div>
+
+  <script>
+    document.getElementById('signupForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      alert('Sign up successful! You can now log in.');
+      window.location.href = 'loginpage.html';
+    });
+
+   
+  </script>
+</body>
+</html>

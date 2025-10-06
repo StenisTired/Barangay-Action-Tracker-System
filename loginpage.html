@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Barangay San Bartolome - District Report System</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background: linear-gradient(to bottom right, #d6e685, #a3c977);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+    }
+
+    .container {
+      max-width: 400px;
+      width: 100%;
+      background-color: white;
+      padding: 2rem;
+      border-radius: 1.25rem;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+      text-align: center;
+      transition: transform 0.3s ease;
+    }
+
+    .container:hover {
+      transform: scale(1.01);
+    }
+
+    .logo img {
+      width: 90px;
+      margin-bottom: 1rem;
+    }
+
+    h2 {
+      color: #003366;
+      font-size: 1.4rem;
+      margin-bottom: 0.25rem;
+    }
+
+    .subtitle {
+      color: #3e5e75;
+      font-size: 0.95rem;
+      margin-bottom: 1.5rem;
+    }
+
+    form {
+      text-align: left;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 0.3rem;
+      color: #1f3a4d;
+      font-weight: 600;
+      font-size: 0.88rem;
+    }
+
+    input[type="email"],
+    input[type="password"] {
+      width: 100%;
+      padding: 0.65rem;
+      margin-bottom: 1rem;
+      border: 1px solid #ddd;
+      background-color: #f5f9f2;
+      border-radius: 0.5rem;
+      transition: border 0.2s ease;
+    }
+
+    input[type="email"]:focus,
+    input[type="password"]:focus {
+      outline: none;
+      border-color: #6caa4f;
+    }
+
+    .forgot {
+      text-align: right;
+      margin-bottom: 1.25rem;
+    }
+
+    .forgot a {
+      color: #2c5a8b;
+      font-size: 0.85rem;
+      text-decoration: none;
+      transition: color 0.2s ease;
+    }
+
+    .forgot a:hover {
+      color: #1c3f61;
+    }
+
+    .btn {
+      width: 100%;
+      padding: 0.75rem;
+      background-color: #103f66;
+      color: #fff;
+      border: none;
+      border-radius: 0.5rem;
+      font-size: 1rem;
+      font-weight: bold;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+
+    .btn:hover {
+      background-color: #0d2f4f;
+    }
+
+    .signup {
+      font-size: 0.9rem;
+      color: #3c4f5f;
+      margin-top: 1rem;
+    }
+
+    .signup a {
+      font-weight: 600;
+      color: #0b3c60;
+      text-decoration: none;
+    }
+
+    hr {
+      margin: 2rem 0 1rem;
+      border: none;
+      border-top: 1px solid #e0e0e0;
+    }
+
+    .demo-box {
+      font-size: 0.85rem;
+      text-align: left;
+      color: #333;
+    }
+
+    .demo-box p {
+      margin: 0.3rem 0;
+    }
+
+    .demo-box strong {
+      font-weight: 600;
+    }
+
+    .demo-box span {
+      color: #103f66;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="logo">
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTZ5bfytCQI1oge6pvAiA2x49Jp_DMGfTlgwg&s" alt="Barangay Logo">
+    </div>
+    <h2>Barangay San Bartolome</h2>
+    <p class="subtitle">District Report System</p>
+
+<form id="loginForm">
+      <label for="email">Email or Username</label>
+      <input type="email" id="email" placeholder="Enter your email" required autocomplete="email" />
+
+      <label for="password">Password</label>
+      <input type="password" id="password" placeholder="Enter your password" required autocomplete="current-password" />
+
+      <div class="forgot">
+        <a href="#">Forgot Password?</a>
+      </div>
+
+      <button type="submit" class="btn">Login</button>
+    </form>
+
+<p class="signup">Don't have an account? <a href="signuppage.html">Sign Up</a></p>
+
+    <hr />
+
+    <div class="demo-box">
+      <p><strong>Demo Login</strong> (Password: <span>password123</span>):</p>
+      <p><strong>Resident:</strong> <span>resident@district.gov</span></p>
+      <p><strong>Staff:</strong> <span>staff@district.gov</span></p>
+      <p><strong>Admin:</strong> <span>admin@district.gov</span></p>
+    </div>
+  </div>
+
+  <script>
+    document.getElementById('loginForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const emailInput = document.getElementById('email').value.trim();
+      const passwordInput = document.getElementById('password').value;
+
+      // Basic validation for @district.gov email
+      if (!emailInput.endsWith('@district.gov')) {
+        alert('Please use your @district.gov email to login.');
+        return;
+      }
+
+      // Demo user accounts
+      const demoUsers = {
+        'resident@district.gov': { role: 'resident', password: 'password123' },
+        'staff@district.gov': { role: 'district_staff', password: 'password123' },
+        'admin@district.gov': { role: 'administrator', password: 'password123' }
+      };
+
+      const user = demoUsers[emailInput.toLowerCase()];
+      if (!user) {
+        alert('User not found. Please sign up first.');
+        return;
+      }
+
+      if (passwordInput !== user.password) {
+        alert('Incorrect password.');
+        return;
+      }
+
+      // Check if user is resident
+      if (user.role === 'resident') {
+        // Redirect to residentpage.html
+        window.location.href = 'residentpage.html';
+      } else {
+        alert('Access denied. Only resident accounts can login here.');
+      }
+    });
+  </script>
+</body>
+</html>
